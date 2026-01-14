@@ -1,0 +1,72 @@
+<style>
+#cont{
+  width:470px;
+  height:350px;
+  border: 2px solid black;
+  position:relative;
+  overflow:hidden;
+  image-rendering:pixelated;
+}
+canvas{
+  position:absolute;
+  left:0;
+  top:0;
+  width:470px;
+  height:350px;
+}
+#tube{z-index:0;}
+#image{z-index:1;}
+</style>
+
+<div id="cont">
+  <canvas id="tube" width="470" height="350"></canvas>
+  <canvas id="image" width="470" height="350"></canvas>
+  <img id="source" src="data:image/png;base64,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" hidden>
+</div>
+
+<script>
+(() => {
+  // ===== CONSTANTES =====
+  const widthVal = 470;
+  const heightVal = 350;
+
+  const tube = document.getElementById('tube');
+  const image = document.getElementById('image');
+  const source = document.getElementById('source');
+
+  const tubeCtx  = tube.getContext('2d');
+  const imageCtx = image.getContext('2d');
+
+  // ===== BRUIT TV =====
+  function tvStatic() {
+    const frameData = tubeCtx.createImageData(widthVal, heightVal);
+    const pixArr = frameData.data;
+
+    for (let i = 0; i < pixArr.length; i += 4) {
+      const grain = 15 + (Math.random() * 220 | 0);
+      pixArr[i] = pixArr[i+1] = pixArr[i+2] = grain;
+      pixArr[i+3] = 255;
+    }
+
+    tubeCtx.putImageData(frameData, 0, 0);
+    tubeCtx.globalAlpha = 0.08;
+    tubeCtx.fillRect(0, 0, widthVal, heightVal);
+    tubeCtx.globalAlpha = 1;
+
+    requestAnimationFrame(tvStatic);
+  }
+  tvStatic();
+
+  // ===== IMAGE BASE64 PAR-DESSUS =====
+  source.onload = () => {
+    imageCtx.clearRect(0, 0, widthVal, heightVal);
+    imageCtx.drawImage(source, 0, 0, widthVal, heightVal);
+  };
+
+  // Si l'image est déjà chargée (cache), forcer le rendu
+  if (source.complete && source.naturalWidth !== 0) {
+    source.onload();
+  }
+
+})();
+</script>
